@@ -5,7 +5,7 @@ import { studentProfile } from "../data/profileData";
  * Minimalist footer displaying student attribution, GitHub link, and app metadata from .env.
  */
 export function Footer() {
-  const appName: string = import.meta.env.VITE_APP_NAME || "Portal Akademik Satria";
+  const appName: string = import.meta.env.VITE_APP_NAME || "Portofolio Satria";
   const appVersion: string = import.meta.env.VITE_APP_VERSION || "1.0.0";
 
   return (

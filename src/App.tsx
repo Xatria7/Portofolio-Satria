@@ -1,54 +1,28 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
 import { MainLayout } from "./layouts/MainLayout";
 import { HomePage } from "./pages/HomePage";
-import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { TasksPage } from "./pages/TasksPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { DirectoryPage } from "./pages/DirectoryPage";
+import { DirectoryDetailPage } from "./pages/DirectoryDetailPage";
 
 export function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<HomePage />} />
-          <Route
-            path="tugas"
-            element={
-              <PlaceholderPage
-                title="Manajer Tugas Kuliah"
-                description="Modul CRUD Manajer Tugas Kuliah (Tugas 6) akan dibangun pada tahap berikutnya."
-              />
-            }
-          />
-          <Route
-            path="proyek"
-            element={
-              <PlaceholderPage
-                title="Portofolio Interaktif"
-                description="Modul Portofolio Proyek Interaktif (Tugas 7) akan dibangun pada tahap berikutnya."
-              />
-            }
-          />
-          <Route
-            path="direktori"
-            element={
-              <PlaceholderPage
-                title="Direktori Mahasiswa API"
-                description="Modul Direktori Mahasiswa API (Tugas 8) akan dibangun pada tahap berikutnya."
-              />
-            }
-          />
-          <Route
-            path="direktori/:id"
-            element={
-              <PlaceholderPage
-                title="Detail Mahasiswa"
-                description="Halaman detail mahasiswa (Tugas 8) akan dibangun pada tahap berikutnya."
-              />
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AppProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="tugas" element={<TasksPage />} />
+            <Route path="proyek" element={<ProjectsPage />} />
+            <Route path="direktori" element={<DirectoryPage />} />
+            <Route path="direktori/:id" element={<DirectoryDetailPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
 

@@ -37,6 +37,7 @@ export interface StudentProfile {
 }
 
 export type TaskStatus = "Belum Selesai" | "Selesai";
+export type TaskFilter = "Semua" | TaskStatus;
 
 export interface Task {
   id: string;
@@ -47,6 +48,7 @@ export interface Task {
 }
 
 export type ProjectCategory = "Web" | "Data" | "UI/UX";
+export type ProjectFilter = "Semua" | ProjectCategory;
 
 export interface Project {
   id: string;
@@ -62,6 +64,7 @@ export interface DirectoryUser {
   id: number;
   firstName: string;
   lastName: string;
+  username: string;
   email: string;
   age: number;
   gender: string;
@@ -70,10 +73,31 @@ export interface DirectoryUser {
   university: string;
   company: {
     department: string;
+    name: string;
     title: string;
   };
   address: {
+    address: string;
     city: string;
     state: string;
+    country: string;
   };
+}
+
+export interface DummyJsonUsersResponse {
+  users: DirectoryUser[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
+export type UserGenderFilter = "all" | "male" | "female";
+export type UserSortOption = "name-asc" | "name-desc" | "age-asc" | "age-desc";
+
+export interface CollaboratorRecommendation {
+  id: string;
+  name: string;
+  role: string;
+  note: string;
+  createdAt: string;
 }

@@ -2,7 +2,7 @@ import type { Course, StudentProfile } from "../types";
 
 export const studentProfile: StudentProfile = {
   fullName: "Satria Dwi Cahya Fatiawan",
-  shortName: "Satria.dev",
+  shortName: "Portofolio Satria",
   initials: "SD",
   nim: "1247050078",
   program: "Teknik Informatika",

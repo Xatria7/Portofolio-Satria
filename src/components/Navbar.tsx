@@ -13,7 +13,7 @@ const navItems: NavItem[] = [
   { label: "Beranda", to: "/", end: true },
   { label: "Tugas Kuliah", to: "/tugas" },
   { label: "Portofolio", to: "/proyek" },
-  { label: "Direktori API", to: "/direktori" },
+  { label: "Direktori", to: "/direktori" },
 ];
 
 /**
