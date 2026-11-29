@@ -16,6 +16,11 @@ dist-ssr
 .env
 .env.*.local
 
+# Local project docs
+PRD.md
+Design.md
+AGENTS.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
